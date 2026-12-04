@@ -1,0 +1,2082 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المراجعة الشاملة — مقياس مقدمة في الذكاء الاصطناعي | أ. بن زيد</title>
+  <meta name="description" content="ملخص مساعد والخرائط الذهنية لمقياس مقدمة في الذكاء الاصطناعي (المحاضرات 01 إلى 06) — السنة الثانية ليسانس علوم التسيير، جامعة محمد خيضر بسكرة." />
+
+  <!-- Google Fonts: Tajawal + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --border: rgba(255, 255, 255, 0.09);
+      --sky: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --purple: #a855f7;
+      --rose: #f43f5e;
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --dim: #94a3b8;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      font-family: 'Tajawal', 'Segoe UI', sans-serif;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    body.modal-locked {
+      overflow: hidden;
+    }
+
+    /* Engineering Grid & Ambient Glows (Screen) */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.11), transparent 38%),
+        radial-gradient(circle at 85% 40%, rgba(168, 85, 247, 0.09), transparent 40%),
+        radial-gradient(circle at 30% 90%, rgba(16, 185, 129, 0.08), transparent 40%),
+        linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+    }
+
+    /* Print Background Fill (Hidden on screen, fills every A4 page in PDF) */
+    .print-bg-fill {
+      display: none;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: 'JetBrains Mono', Consolas, monospace;
+    }
+
+    a.inline-link {
+      color: var(--sky);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    a.inline-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Disclaimer Gate Modal */
+    .gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(6, 11, 22, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .gate-overlay.hidden {
+      display: none;
+    }
+
+    .gate-box {
+      width: min(600px, 100%);
+      background: linear-gradient(145deg, #162033, #0f172a);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-top: 4px solid var(--amber);
+      border-radius: 22px;
+      padding: clamp(20px, 4vw, 32px);
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8);
+    }
+
+    .gate-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .gate-box h2 {
+      margin: 0 0 12px;
+      font-size: clamp(19px, 3vw, 24px);
+      color: #fff;
+      font-weight: 900;
+    }
+
+    .gate-box ul {
+      margin: 0 0 18px;
+      padding-right: 20px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.85;
+    }
+
+    .gate-box li {
+      margin-bottom: 8px;
+    }
+
+    .gate-note {
+      background: rgba(244, 63, 94, 0.1);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      color: #fecdd3;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    /* Top Sticky Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(168, 85, 247, 0.25));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      display: grid;
+      place-items: center;
+      color: var(--sky);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); border-color: rgba(56, 189, 248, 0.45); }
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      border-color: #38bdf8;
+      color: #041322;
+    }
+    .btn-emerald {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+    .btn-amber {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      border-color: #f59e0b;
+      color: #0b1120;
+      width: 100%;
+      padding: 11px 18px;
+      font-size: 15px;
+    }
+
+    /* Quick Lecture Pills Strip */
+    .pills-bar {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px 10px;
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .pills-bar::-webkit-scrollbar { display: none; }
+
+    .pill {
+      flex: 0 0 auto;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      transition: all 0.2s;
+    }
+
+    .pill:hover {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--sky);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 22px 16px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-top: 4px solid var(--sky);
+      border-radius: 22px;
+      padding: clamp(20px, 4vw, 34px);
+      box-shadow: 0 25px 60px -25px rgba(56, 189, 248, 0.28);
+    }
+
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .site-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--sky);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 5px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .site-pill:hover {
+      background: rgba(56, 189, 248, 0.22);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 4.2vw, 36px);
+      font-weight: 900;
+      line-height: 1.3;
+      color: #fff;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: clamp(14px, 2vw, 16.5px);
+      max-width: 820px;
+      margin: 0 0 18px;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .meta-box {
+      background: rgba(11, 17, 32, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 13px;
+    }
+    .meta-box small { display: block; color: var(--dim); font-size: 12px; }
+    .meta-box strong, .meta-box a { color: var(--sky); font-size: 14px; text-decoration: none; font-weight: 700; }
+
+    /* Disclaimer Banner (Top, Mid, Bottom) */
+    .disclaimer-strip {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-right: 5px solid var(--amber);
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 13.8px;
+      color: #fde68a;
+      line-height: 1.75;
+    }
+    .disclaimer-strip strong { color: #fff; }
+
+    /* Bento Card */
+    .card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: clamp(16px, 3vw, 26px);
+    }
+
+    .sec-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .sec-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sec-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 14px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--sky);
+      flex-shrink: 0;
+    }
+
+    .sec-title {
+      margin: 0;
+      font-size: clamp(18px, 2.7vw, 22px);
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .sec-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+    }
+
+    /* Callout Boxes */
+    .callout {
+      border-radius: 14px;
+      padding: 13px 16px;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+
+    .callout-sky {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-right: 4px solid var(--sky);
+    }
+
+    .callout-amber {
+      background: rgba(245, 158, 11, 0.09);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      border-right: 4px solid var(--amber);
+    }
+
+    .callout-emerald {
+      background: rgba(16, 185, 129, 0.09);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      border-right: 4px solid var(--emerald);
+    }
+
+    .callout-rose {
+      background: rgba(244, 63, 94, 0.09);
+      border: 1px solid rgba(244, 63, 94, 0.32);
+      border-right: 4px solid var(--rose);
+    }
+
+    .callout strong.title {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 15px;
+      color: #fff;
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 12px;
+    }
+
+    .subcard {
+      background: rgba(11, 17, 32, 0.68);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .subcard h4 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: var(--sky);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .subcard p, .subcard li {
+      margin: 0;
+      font-size: 13.8px;
+      color: var(--muted);
+    }
+
+    /* Mind Map Master Layout */
+    .mindmap-root {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .mm-center {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.22));
+      border: 2px solid var(--sky);
+      border-radius: 16px;
+      padding: 13px 24px;
+      text-align: center;
+    }
+    .mm-center strong { font-size: 17px; color: #fff; display: block; }
+    .mm-center span { font-size: 13px; color: var(--sky); }
+
+    .mm-branches {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .mm-node {
+      background: rgba(11, 17, 32, 0.78);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--sky);
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .mm-node:hover { transform: translateY(-2px); border-color: var(--sky); }
+    .mm-node.n2 { border-top-color: var(--purple); }
+    .mm-node.n3 { border-top-color: var(--emerald); }
+    .mm-node.n4 { border-top-color: var(--amber); }
+    .mm-node.n5 { border-top-color: #ec4899; }
+    .mm-node.n6 { border-top-color: #14b8a6; }
+
+    .mm-node-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .mm-node-head strong { color: #fff; font-size: 14.5px; }
+    .mm-node-head span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--dim);
+      background: rgba(255,255,255,0.06);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .mm-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .mm-tag {
+      font-size: 11.8px;
+      color: var(--muted);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      padding: 2px 8px;
+      border-radius: 7px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+      min-width: 540px;
+    }
+
+    th, td {
+      padding: 10px 13px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(30, 41, 59, 0.9);
+      color: var(--sky);
+      font-weight: 800;
+      font-size: 13.5px;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: rgba(255, 255, 255, 0.015); }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-right: 20px;
+      border-right: 2px dashed rgba(56, 189, 248, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tl-item {
+      position: relative;
+      background: rgba(11, 17, 32, 0.68);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 15px;
+    }
+
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      right: -27px;
+      top: 16px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--sky);
+      border: 2px solid var(--bg);
+    }
+
+    .tl-year {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--amber);
+      background: rgba(245, 158, 11, 0.12);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    /* Pipeline Steps (Lecture 5) */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .pipe-step {
+      background: rgba(11, 17, 32, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 13px;
+      padding: 12px;
+    }
+
+    .pipe-step .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    .pipe-step h5 { margin: 4px 0 5px; font-size: 14px; color: #fff; }
+    .pipe-step p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    /* Vector Visual Box */
+    .vector-box {
+      background: rgba(11, 17, 32, 0.85);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 12px 0;
+    }
+    .vector-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+      align-items: center;
+    }
+    .vec-chip {
+      background: rgba(168, 85, 247, 0.14);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 13px;
+    }
+    .vec-chip code {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: #e9d5ff;
+      direction: ltr;
+    }
+
+    /* Collapsible / Details for Prompting Techniques */
+    details.tech-group {
+      background: rgba(11, 17, 32, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    details.tech-group summary {
+      cursor: pointer;
+      padding: 12px 16px;
+      font-weight: 800;
+      font-size: 15px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+      background: rgba(30, 41, 59, 0.5);
+    }
+    details.tech-group summary::-webkit-details-marker { display: none; }
+
+    .tech-count {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--sky);
+    }
+
+    .tech-list {
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 10px;
+    }
+
+    .tech-card {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+
+    .tech-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .tech-card-head strong { color: var(--sky); font-size: 14px; }
+    .keyword-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .tech-card p { margin: 0 0 6px; font-size: 13.2px; color: var(--muted); }
+    .tech-ex {
+      font-size: 12.2px;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.08);
+      border-right: 2px solid var(--amber);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    /* Quiz Styles */
+    .quiz-card {
+      background: rgba(11, 17, 32, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-q {
+      font-weight: 800;
+      font-size: 15px;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .quiz-opt {
+      text-align: right;
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 13px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13.8px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--sky);
+      background: rgba(56, 189, 248, 0.12);
+      color: #fff;
+    }
+
+    .quiz-opt.correct {
+      background: rgba(16, 185, 129, 0.18) !important;
+      border-color: var(--emerald) !important;
+      color: #a7f3d0 !important;
+      font-weight: 700;
+    }
+
+    .quiz-opt.wrong {
+      background: rgba(244, 63, 94, 0.18) !important;
+      border-color: var(--rose) !important;
+      color: #fecdd3 !important;
+    }
+
+    .quiz-feedback {
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: rgba(16, 185, 129, 0.12); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .quiz-feedback.no { background: rgba(244, 63, 94, 0.12); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.3); }
+
+    .score-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.14));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 13px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+
+    /* Correction & Contact Box */
+    .feedback-box {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.7));
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--dim);
+      font-size: 13px;
+      padding: 16px 16px 26px;
+      border-top: 1px solid var(--border);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .print-only-bar { display: none; }
+
+    @media (max-width: 640px) {
+      .topbar-inner { justify-content: center; }
+      .btn { font-size: 12px; padding: 6px 12px; }
+    }
+
+    /* ================= CLEAN ZERO-MARGIN DARK PDF PRINT (NO WHITE GAPS) ================= */
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        width: 210mm;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #0b1120 !important;
+        color: #f1f5f9 !important;
+        overflow: visible !important;
+      }
+
+      *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      /* Full-bleed dark sheet behind every single printed page (removes white bottom gaps) */
+      .print-bg-fill {
+        display: block !important;
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        background: #0b1120 !important;
+        z-index: -10 !important;
+      }
+
+      .ambient-bg, .topbar, .gate-overlay, .no-print {
+        display: none !important;
+      }
+
+      .print-only-bar {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(56, 189, 248, 0.35);
+        padding-bottom: 6px;
+        margin-bottom: 10px;
+        font-size: 11.5px;
+        color: #94a3b8;
+      }
+
+      .container {
+        width: 210mm !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 9mm 11mm 6mm !important;
+        gap: 11px !important;
+      }
+
+      .hero, .card {
+        background: #0f172a !important;
+        box-shadow: none !important;
+        border-radius: 13px !important;
+        padding: 13px 15px !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+      }
+
+      .disclaimer-strip, .callout, .subcard, .tl-item, .tech-card, .pipe-step, .feedback-box, .vector-box {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .sec-header, h2, h3, h4 {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+
+      table { min-width: 100% !important; font-size: 12.2px !important; }
+      th, td { padding: 6px 8px !important; }
+
+      details.tech-group { overflow: visible !important; }
+
+      footer {
+        padding: 10px 11mm 8mm !important;
+        border-top: 1px solid rgba(255,255,255,0.12) !important;
+      }
+    }
+  </style>
+</head>
+<body class="modal-locked">
+  <div class="ambient-bg"></div>
+  <div class="print-bg-fill" aria-hidden="true"></div>
+
+  <!-- ================= ENTRY DISCLAIMER GATE MODAL ================= -->
+  <div id="gateModal" class="gate-overlay" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gate-box">
+      <div class="gate-badge">⚠️ تنبيه أكاديمي وإخلاء مسؤولية مهم جداً</div>
+      <h2 id="gateTitle">قبل تصفح ملخص المراجعة.. يُرجى القراءة والموافقة</h2>
+      <ul>
+        <li>هذا الموقع هو <strong>اجتهاد شخصي من أستاذ الأعمال الموجهة (أ. بن زيد)</strong> لمساعدتكم وتبسيط المفاهيم وربطها بتخصص علوم التسيير.</li>
+        <li>قد يحتوي هذا الملخص على اختصار لبعض الجوانب أو نقص في بعض التفاصيل، لذا <strong>لا يُعتمد عليه أبداً كمصدر وحيد أو بديل للامتحان</strong>.</li>
+        <li><strong>المصدر الأساسي والرسمي والوحيد للامتحان</strong> هو محاضرات ومطبوعات <strong>الأستاذ المشرف على المقياس</strong>.</li>
+        <li>في حال وجود أي لبس أو اختلاف أو نقص، المرجع الفاصل هو درس الأستاذ المشرف، وأنا غير مسؤول عن الاعتماد الحصري على هذا الملخص دون العودة للمطبوعات الرسمية.</li>
+      </ul>
+      <div class="gate-note">
+        📌 باستمرارك ودخولك لهذه الصفحة، فإنك تقرّ وتوافق على أن هذا العمل أداة مساعدة للفهم فقط، وتتعهد بالرجوع إلى دروس الأستاذ المشرف للمراجعة الرسمية.
+      </div>
+      <button id="acceptGateBtn" type="button" class="btn btn-amber">
+        ✓ أفهم وأوافق على هذه الشروط — المتابعة للمراجعة
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= STICKY TOPBAR ================= -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">AI</span>
+        <span>بوابة المراجعة المساعدة • علوم التسيير</span>
+      </a>
+
+      <div class="nav-actions">
+        <button id="toggleAllBtn" type="button" class="btn btn-emerald">📂 فتح كل التقنيات</button>
+        <button id="printBtn" type="button" class="btn btn-primary">🖨️ حفظ PDF / طباعة</button>
+      </div>
+    </div>
+
+    <nav class="pills-bar" aria-label="التنقل السريع">
+      <a href="#mindmap" class="pill">🧠 الخريطة الذهنية</a>
+      <a href="#lec1" class="pill">01. المفهوم والأنظمة التقليدية</a>
+      <a href="#lec2" class="pill">02. التاريخ والتطور</a>
+      <a href="#lec3" class="pill">03. الأنواع (ضيق/عام/فائق)</a>
+      <a href="#lec4" class="pill">04. AI ⊃ ML ⊃ DL</a>
+      <a href="#lec5" class="pill">05. النماذج اللغوية LLMs</a>
+      <a href="#lec6" class="pill">06. هندسة الأوامر والـ 18 تقنية</a>
+      <a href="#disambiguate" class="pill">⚔️ فك الاشتباك</a>
+      <a href="#quiz" class="pill">🎯 اختبر نفسك</a>
+    </nav>
+  </header>
+
+  <main id="top" class="container">
+
+    <!-- Print-only header showing clickable website & disclaimer -->
+    <div class="print-only-bar">
+      <span>الموقع الرسمي للأستاذ: <a href="https://benzeid.me" target="_blank" rel="noopener noreferrer" class="ltr inline-link">https://benzeid.me</a> • أ. بن زيد محمد جهاد</span>
+      <span style="color:#fcd34d;">تنبيه: ملخص مساعد لا يستبدل مطبوعات الأستاذ المشرف</span>
+    </div>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="hero-top-row">
+        <div class="hero-tag">
+          <span class="pulse-dot"></span>
+          <span>ملخص مساعد للمراجعة (المحاضرات 01 إلى 06)</span>
+        </div>
+        <a href="https://benzeid.me" target="_blank" rel="noopener noreferrer" class="site-pill ltr">
+          🌐 benzeid.me ↗
+        </a>
+      </div>
+
+      <h1>مقياس: مقدمة في الذكاء الاصطناعي</h1>
+      <p class="hero-sub">
+        دليل مبسّط وخرائط ذهنية لمساعدتكم على فهم وتثبيت المفاهيم الأساسية للمحاضرات الست الأولى وربطها بواقع <strong>علوم التسيير وإدارة الأعمال</strong>.
+      </p>
+
+      <div class="hero-meta">
+        <div class="meta-box">
+          <small>الجامعة والتخصص</small>
+          <strong>جامعة بسكرة • ثانية ليسانس تسيير</strong>
+        </div>
+        <div class="meta-box">
+          <small>إعداد أستاذ الأعمال الموجهة</small>
+          <strong>أ. بن زيد محمد جهاد</strong>
+        </div>
+        <div class="meta-box">
+          <small>للتصحيح أو الملاحظات</small>
+          <a href="mailto:md.benzeid+ai-gestion@gmail.com" class="ltr" style="font-size: 12.5px;">md.benzeid+ai-gestion@gmail.com</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DISCLAIMER #1 (TOP) ================= -->
+    <div class="disclaimer-strip">
+      <strong>📢 تنبيه أكاديمي (1/3) — البداية:</strong>
+      هذا العمل هو <strong>اجتهاد شخصي من أستاذ الأعمال الموجهة</strong> لتسهيل الفهم وتنظيم المعلومات فقط، وقد ينقصه بعض التفاصيل. <strong>لا تستبدل به مطبوعات الأستاذ المشرف على المقياس</strong>، فالمصدر الرسمي والوحيد للامتحان هو دروس الأستاذ المشرف.
+    </div>
+
+    <!-- ================= MASTER MIND MAP ================= -->
+    <section id="mindmap" class="card">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-num">🗺️</span>
+          <h2 class="sec-title">الخريطة الذهنية الشاملة للمقياس</h2>
+        </div>
+        <span class="sec-badge">اضغط على أي فرع للانتقال</span>
+      </div>
+
+      <div class="mindmap-root">
+        <div class="mm-center">
+          <strong>الذكاء الاصطناعي في علوم التسيير</strong>
+          <span>أنظمة تحاكي القدرات الذهنية البشرية لدعم المدير في التحليل واتخاذ القرار</span>
+        </div>
+
+        <div class="mm-branches">
+          <a href="#lec1" class="mm-node">
+            <div class="mm-node-head"><strong>1. المفهوم والأنظمة التقليدية</strong><span>المحاضرة 01</span></div>
+            <div class="mm-tags">
+              <span class="mm-tag">محاكاة القدرات البشرية</span>
+              <span class="mm-tag">قواعد ثابتة 🆚 تعلم ذاتي</span>
+              <span class="mm-tag">تقليل عدم اليقين</span>
+              <span class="mm-tag">القرار النهائي للإنسان</span>
+            </div>
+          </a>
+
+          <a href="#lec2" class="mm-node n2">
+            <div class="mm-node-head"><strong>2. التاريخ ومسار التطور</strong><span>المحاضرة 02</span></div>
+            <div class="mm-tags">
+              <span class="mm-tag">اختبار تورنغ 1950</span>
+              <span class="mm-tag">دارتموث 1956</span>
+              <span class="mm-tag">الرمزي 1960</span>
+              <span class="mm-tag">التعلم الآلي 1980</span>
+              <span class="mm-tag">العميق 2010</span>
+              <span class="mm-tag">التوليدي 2017+</span>
+            </div>
+          </a>
+
+          <a href="#lec3" class="mm-node n3">
+            <div class="mm-node-head"><strong>3. أنواع الـ AI (نطاق القدرات)</strong><span>المحاضرة 03</span></div>
+            <div class="mm-tags">
+              <span class="mm-tag">الضيق (موجود اليوم)</span>
+              <span class="mm-tag">العام AGI (لم يتحقق)</span>
+              <span class="mm-tag">الفائق ASI (افتراضي)</span>
+            </div>
+          </a>
+
+          <a href="#lec4" class="mm-node n4">
+            <div class="mm-node-head"><strong>4. الهرم التقني (AI ⊃ ML ⊃ DL)</strong><span>المحاضرة 04</span></div>
+            <div class="mm-tags">
+              <span class="mm-tag">AI المظلة الواسعة</span>
+              <span class="mm-tag">ML التعلم من البيانات</span>
+              <span class="mm-tag">DL الشبكات العصبية</span>
+            </div>
+          </a>
+
+          <a href="#lec5" class="mm-node n5">
+            <div class="mm-node-head"><strong>5. النماذج اللغوية الكبيرة</strong><span>المحاضرة 05</span></div>
+            <div class="mm-tags">
+              <span class="mm-tag">Transformer 2017</span>
+              <span class="mm-tag">Tokenization</span>
+              <span class="mm-tag">Embedding (المتجهات)</span>
+              <span class="mm-tag">Self-Attention</span>
+              <span class="mm-tag">Next Token</span>
+            </div>
+          </a>
+
+          <a href="#lec6" class="mm-node n6">
+            <div class="mm-node-head"><strong>6. هندسة الأوامر والتقنيات</strong><span>المحاضرة 06</span></div>
+            <div class="mm-tags">
+              <span class="mm-tag">السياق + الهدف + التعليمات</span>
+              <span class="mm-tag">5 مجموعات / 18 تقنية</span>
+              <span class="mm-tag">CoT • ToT • RAG • PAL</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LECTURE 1 ================= -->
+    <section id="lec1" class="card">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-num">01</span>
+          <h2 class="sec-title">مقدمة في الذكاء الاصطناعي والفرق مع الأنظمة التقليدية</h2>
+        </div>
+        <span class="sec-badge">الركيزة الأولى</span>
+      </div>
+
+      <div class="callout callout-sky">
+        <strong class="title">📌 التعريف الشامل للذكاء الاصطناعي (من درس الأستاذ):</strong>
+        هو مجال من مجالات علوم الحاسوب يهتم بتطوير أنظمة وبرامج قادرة على <strong>محاكاة بعض القدرات الذهنية التي يقوم بها الإنسان</strong> (مثل: التعلم، الفهم، الاستدالل، تحليل المعلومات، التعرف على الأنماط، حل المشكلات، التنبؤ، واتخاذ القرارات) اعتماداً على البيانات والخوارزميات للوصول إلى نتائج أو قرارات مناسبة.
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 14px;">
+        <div class="subcard">
+          <h4>🏛️ أبرز التعريفات التاريخية في الدرس</h4>
+          <ul style="padding-right: 18px; margin: 0;">
+            <li><strong>آلان تورنغ (1950):</strong> طرح سؤال «هل تستطيع الآلات أن تفكر؟» واقترح <strong>اختبار تورنغ (لعبة المحاكاة)</strong>.</li>
+            <li><strong>جون مكارثي (1955):</strong> أول من صاغ المصطلح وعرفه بأنه «علم وهندسة صنع الآلات الذكية».</li>
+            <li><strong>راسل ونورفيغ (1995):</strong> 4 اتجاهات (تفكر مثل البشر، تتصرف مثل البشر، تفكر بعقلانية، تتصرف بعقلانية).</li>
+            <li><strong>نيلس نيلسون (2010):</strong> «النشاط المكرّس لجعل الآلات ذكية».</li>
+          </ul>
+        </div>
+        <div class="subcard">
+          <h4>💼 أهميته في التسيير واتخاذ القرار</h4>
+          <ul style="padding-right: 18px; margin: 0;">
+            <li><strong>تحليل البيانات:</strong> معالجة كميات ضخمة، اكتشاف الأنماط، تصنيف العملاء، والتنبؤ بالطلب.</li>
+            <li><strong>دعم القرار:</strong> توفير التحليلات، مقارنة البدائل، تقديم التوصيات، و<strong>تقليل درجة عدم اليقين</strong> (الاعتماد على البيانات بدل الحدس فقط).</li>
+            <li><strong>الأتمتة الذكية:</strong> تنفيذ المهام المتكررة بسرعة ودقة عالية.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin: 12px 0 6px; color: var(--sky); font-size: 15.5px;">⚖️ جدول المقارنة الرسمي بين الأنظمة التقليدية والذكاء الاصطناعي:</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>وجه المقارنة</th>
+              <th>أنظمة الذكاء الاصطناعي (AI)</th>
+              <th>الأنظمة التقليدية (مثل برامج الرواتب الكلاسيكية)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>طريقة العمل</strong></td>
+              <td>تعتمد على <strong>الخوارزميات والبيانات</strong> وقد تتعلم منها.</td>
+              <td>تعتمد على <strong>قواعد وتعليمات محددة مسبقاً</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>التعامل مع البيانات</strong></td>
+              <td>تحلل البيانات <strong>لاكتشاف الأنماط والعلاقات</strong>.</td>
+              <td>تعالج البيانات <strong>وفق قواعد ثابتة</strong> فقط.</td>
+            </tr>
+            <tr>
+              <td><strong>التعلم</strong></td>
+              <td>يمكن لبعضها أن <strong>يتعلم من البيانات ويحسن أداءه</strong>.</td>
+              <td><strong>لا تتعلم تلقائياً</strong> من التجارب السابقة.</td>
+            </tr>
+            <tr>
+              <td><strong>الحالات الجديدة</strong></td>
+              <td>يمكنها في بعض الحالات التعامل مع حالات لم تحدد قواعدها مسبقاً.</td>
+              <td>تحتاج غالباً إلى <strong>إضافة أو تعديل قواعد جديدة</strong> يدوياً.</td>
+            </tr>
+            <tr>
+              <td><strong>التنبؤ والمخرجات</strong></td>
+              <td>تتنبأ بالمستقبل؛ مخرجاتها <strong>توقع أو توصية أو تصنيف</strong>.</td>
+              <td>تنفذ عمليات محددة؛ مخرجاتها <strong>نتيجة مباشرة لقواعد محددة</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>التدخل البشري</strong></td>
+              <td>يمكن أن <strong>يقل التدخل</strong> في المهام التي تسمح بالتعلم والتكيف.</td>
+              <td>يحتاج النظام إلى <strong>تدخل بشري</strong> عند تغيير القواعد.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-rose" style="margin-bottom: 0;">
+        <strong class="title">⚠️ ملاحظة مهمة من الدرس:</strong>
+        الذكاء الاصطناعي <strong>لا يعني إلغاء دور المسؤول أو المدير</strong>؛ فهو يقدم التحليلات والتوقعات والتوصيات، بينما <strong>يبقى القرار النهائي مرتبطاً بالإنسان</strong>، خاصة عند وجود عوامل أخلاقية أو قانونية أو استراتيجية لا يستطيع النظام تقييمها.
+      </div>
+    </section>
+
+    <!-- ================= LECTURE 2 ================= -->
+    <section id="lec2" class="card">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-num">02</span>
+          <h2 class="sec-title">تاريخ الذكاء الاصطناعي ومراحل تطوره</h2>
+        </div>
+        <span class="sec-badge">5 محطات رئيسية</span>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <span class="tl-year">1950 – 1960 | مرحلة التأسيس والبدايات</span>
+          <p style="margin: 0; font-size: 13.8px; color: var(--muted);">
+            <strong>1950:</strong> مقال آلان تورنغ واختبار المحاكاة (إذا تحاور إنسان مع آلة ولم يميزها عن البشر). <br>
+            <strong>1956:</strong> <strong>مؤتمر دارتموث الصيفي</strong> بالولايات المتحدة (نقطة التأسيس الرسمي للذكاء الاصطناعي كمجال بحثي مستقل مع جون مكارثي).
+          </p>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-year">1960 – 1980 | الذكاء الاصطناعي الرمزي والقائم على القواعد</span>
+          <p style="margin: 0; font-size: 13.8px; color: var(--muted);">
+            <strong>الفكرة:</strong> الإنسان يحدد المعرفة والقواعد الصريحة (رموز وشروط) والحاسوب يطبقها للاستدلال دون تعلم إحصائي. <br>
+            <strong>أمثلة:</strong> <span class="ltr">Logic Theorist, General Problem Solver, ELIZA</span>. نجحت في البيئات المحدودة وواجهت صعوبة عند تعقد المشكلات.
+          </p>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-year">1980 – 2010 | الانتقال التدريجي نحو التعلم الآلي (Machine Learning)</span>
+          <p style="margin: 0; font-size: 13.8px; color: var(--muted);">
+            <strong>التحول الكبير:</strong> بدلاً من كتابة القواعد يدوياً، نعطي الحاسوب <strong>البيانات + الخوارزمية</strong> ← ليتعلم الأنماط والعلاقات تلقائياً ويُنتج تنبؤاً أو تصنيفاً أو قراراً مساعداً.
+          </p>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-year">2010 – 2020 | مرحلة الانتقال إلى التعلم العميق (Deep Learning)</span>
+          <p style="margin: 0; font-size: 13.8px; color: var(--muted);">
+            الاعتماد على <strong>الشبكات العصبية الاصطناعية متعددة الطبقات</strong> للاستفادة من كميات البيانات الكبيرة والقدرة الحاسوبية في تعلم أنماط معقدة في الصور والصوت والنصوص.
+          </p>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-year">2017 – الوقت الراهن | النماذج اللغوية والذكاء التوليدي (LLMs & GenAI)</span>
+          <p style="margin: 0; font-size: 13.8px; color: var(--muted);">
+            بدأت بنية <strong>Transformer سنة 2017</strong>، وانتشر الاستخدام الجماهيري الواسع منذ <strong>2022</strong>؛ انتقل الذكاء من مجرد تحليل البيانات والتنبؤ إلى <strong>فهم التعليمات وإنتاج محتوى جديد</strong> (نصوص، صور، صوت، فيديو).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LECTURE 3 ================= -->
+    <section id="lec3" class="card">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-num">03</span>
+          <h2 class="sec-title">أنواع الذكاء الاصطناعي (الضيق، العام، والفائق)</h2>
+        </div>
+        <span class="sec-badge">احذر فخّ الامتحان!</span>
+      </div>
+
+      <div class="callout callout-amber">
+        <strong class="title">🎯 الملاحظة العلمية المهمة من الدرس:</strong>
+        هذا التصنيف يعتمد على <strong>«نطاق القدرات»</strong> وليس على التقنية المستخدمة (كالتعلم الآلي والعميق). <br>
+        <strong>وكل الأنظمة الموجودة والمطبقة اليوم (بما فيها ChatGPT و Siri و Tesla) تُصنّف ضمن «الذكاء الاصطناعي الضيق» فقط!</strong>
+      </div>
+
+      <div class="grid-3">
+        <div class="subcard" style="border-top: 3px solid var(--emerald);">
+          <h4>1. الذكاء الضيق <span class="ltr" style="font-size:11.5px;">Narrow / Weak AI</span></h4>
+          <p><strong>الفكرة:</strong> يُصمم لأداء <strong>مهمة محددة</strong> أو مجموعة محدودة من المهام. سمي ضيقاً لأن <strong>نطاق مهامه محدود</strong> (لا لأنه ضعيف الدقة، بل قد يتفوق في مهمته لكنه لا ينقل قدرته لمهام مختلفة).</p>
+          <p style="margin-top:8px;"><strong>أمثلة الدرس:</strong> المساعدات الافتراضية (<span class="ltr">Siri, Alexa, Google Assistant</span>)، أنظمة التوصية (<span class="ltr">Netflix, Spotify</span>)، المركبات ذاتية القيادة، ChatGPT.</p>
+          <p style="margin-top:8px; color: #6ee7b7;"><strong>الوضع الحالي:</strong> موجود ومستخدم على نطاق واسع.</p>
+        </div>
+
+        <div class="subcard" style="border-top: 3px solid var(--sky);">
+          <h4>2. الذكاء العام <span class="ltr" style="font-size:11.5px;">General AI (AGI)</span></h4>
+          <p><strong>الفكرة:</strong> نظام افتراضي يمتلك قدرة عامة على التعلم والفهم والاستدلال وحل المشكلات ونقل ما تعلمه من مجال لآخر بمرونة تقارب <strong>مستوى الإنسان أو تتجاوزه</strong>.</p>
+          <p style="margin-top:8px;"><strong>صعوبة تحققه:</strong> جانب <strong>فلسفي</strong> (تحديد معنى الذكاء) وجانب <strong>تكنولوجي</strong> (نماذج متقدمة، معايير تحقق، وقدرة حاسوبية).</p>
+          <p style="margin-top:8px; color: var(--sky);"><strong>الوضع الحالي:</strong> لم يتحقق بصورة مثبتة ومتفق عليها علمياً.</p>
+        </div>
+
+        <div class="subcard" style="border-top: 3px solid var(--rose);">
+          <h4>3. الذكاء الفائق <span class="ltr" style="font-size:11.5px;">Super AI (ASI)</span></h4>
+          <p><strong>الفكرة:</strong> نظام افتراضي قائم على البرمجيات يمتلك قدرات عقلية تتجاوز الذكاء البشري في معظم المجالات المعرفية المهمة.</p>
+          <p style="margin-top:8px;"><strong>مخاطره المحتملة:</strong> 1) فقدان السيطرة البشرية، 2) البطالة والاضطرابات الاقتصادية، 3) الاستخدامات الضارة والعسكرية، 4) التحديات الأخلاقية وتوافق القيم.</p>
+          <p style="margin-top:8px; color: #fda4af;"><strong>الوضع الحالي:</strong> افتراضي، ولم يتحقق.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DISCLAIMER #2 (MIDDLE) ================= -->
+    <div class="disclaimer-strip">
+      <strong>📢 تذكير أكاديمي (2/3) — منتصف المراجعة:</strong>
+      تذكر أن هذا الملخص وُضع لتسهيل ربط الأفكار وتبسيطها، ولا يغني عن قراءة المطبوعات الأصلية للأستاذ المشرف ومراجعة أمثلته وتفاصيله قبل الامتحان.
+    </div>
+
+    <!-- ================= LECTURE 4 ================= -->
+    <section id="lec4" class="card">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-num">04</span>
+          <h2 class="sec-title">مقارنة بين الذكاء الاصطناعي، التعلم الآلي، والتعلم العميق</h2>
+        </div>
+        <span class="sec-badge">علاقة الشمول والتفرع</span>
+      </div>
+
+      <div class="grid-2" style="align-items: center;">
+        <!-- Concentric SVG Diagram -->
+        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px;">
+          <svg viewBox="0 0 340 265" width="100%" style="max-width: 315px;" aria-label="العلاقة بين AI و ML و DL">
+            <circle cx="170" cy="133" r="124" fill="rgba(56, 189, 248, 0.14)" stroke="#38bdf8" stroke-width="2.5" />
+            <text x="170" y="34" text-anchor="middle" fill="#38bdf8" font-family="Tajawal" font-size="14" font-weight="800">الذكاء الاصطناعي (AI)</text>
+            <text x="170" y="51" text-anchor="middle" fill="#cbd5e1" font-family="Tajawal" font-size="11">المجال الأوسع (قواعد أو تعلم)</text>
+
+            <circle cx="170" cy="156" r="88" fill="rgba(16, 185, 129, 0.18)" stroke="#10b981" stroke-width="2.5" />
+            <text x="170" y="92" text-anchor="middle" fill="#6ee7b7" font-family="Tajawal" font-size="14" font-weight="800">التعلم الآلي (ML)</text>
+            <text x="170" y="108" text-anchor="middle" fill="#cbd5e1" font-family="Tajawal" font-size="11">يتعلم الأنماط من البيانات</text>
+
+            <circle cx="170" cy="182" r="51" fill="rgba(168, 85, 247, 0.25)" stroke="#a855f7" stroke-width="2.5" />
+            <text x="170" y="177" text-anchor="middle" fill="#e9d5ff" font-family="Tajawal" font-size="13.5" font-weight="800">التعلم العميق</text>
+            <text x="170" y="195" text-anchor="middle" fill="#e9d5ff" font-family="JetBrains Mono" font-size="11">(DL) شبكات عصبية</text>
+          </svg>
+          <p style="font-size: 13px; color: var(--amber); font-weight: 700; text-align: center; margin: 4px 0 0;">
+            «كل DL هو ML، وكل ML هو AI.. لكن العكس غير صحيح!»
+          </p>
+        </div>
+
+        <div class="subcard">
+          <h4>📊 الفروقات الأساسية والمثال التطبيقي</h4>
+          <ul style="padding-right: 18px; margin: 0 0 10px;">
+            <li><strong>الذكاء الاصطناعي (AI):</strong> المجال الأوسع؛ يشمل الأنظمة التي تعتمد على القواعد أو التعلم من البيانات.</li>
+            <li><strong>التعلم الآلي (ML):</strong> فرع من AI؛ يتعلم من البيانات (التنبؤ والتصنيف)، ويتعامل مع <strong>البيانات المهيكلة</strong> (جداول وأرقام) وغير المهيكلة.</li>
+            <li><strong>التعلم العميق (DL):</strong> فرع من ML؛ يعتمد على <strong>الشبكات العصبية متعددة الطبقات</strong>، ويُستخدم بكثرة في <strong>البيانات المعقدة غير المهيكلة</strong> (الصور، الأصوات، الوجوه، النصوص).</li>
+          </ul>
+          <div class="callout callout-emerald" style="margin: 0; padding: 10px 12px; font-size: 13px;">
+            <strong class="title" style="font-size: 13.5px;">🎙️ مثال تفريغ المقابلات والاجتماعات إلى نص:</strong>
+            • <strong>AI:</strong> قواعد لغوية وصوتية محددة مسبقاً دون تعلم من البيانات.<br>
+            • <strong>ML:</strong> تدريب نموذج على تسجيلات صوتية ونصوصها الصحيحة ليتعلم الربط بينها.<br>
+            • <strong>DL:</strong> شبكة عصبية عميقة تتعرف على الكلام حتى عند اختلاف سرعة المتحدث أو نبرته.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LECTURE 5 ================= -->
+    <section id="lec5" class="card">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-num">05</span>
+          <h2 class="sec-title">النماذج اللغوية الكبيرة (LLMs) وآلية عملها وتطبيقاتها</h2>
+        </div>
+        <span class="sec-badge">كيف تفهم وتجيب؟</span>
+      </div>
+
+      <p style="margin: 0 0 10px; color: var(--muted); font-size: 14px;">
+        <strong>المفهوم:</strong> نماذج ذكاء اصطناعي تعتمد على <strong>التعلم العميق (DL)</strong> وتُدرّب على كميات ضخمة من النصوص لتعلم الأنماط والعلاقات اللغوية، وفهم المدخلات، وتوليد استجابات باللغة البشرية. <br>
+        <strong>خصائصها الست:</strong> التدريب على بيانات ضخمة، فهم اللغة الطبيعية، توليد المحتوى النصي، تعدد المهام، التفاعل مع المستخدم، والاعتماد على السياق.
+      </p>
+
+      <h3 style="margin: 12px 0 6px; color: var(--sky); font-size: 15.5px;">⚙️ المراحل الخمس لآلية عمل النماذج اللغوية الكبيرة:</h3>
+      <div class="pipeline">
+        <div class="pipe-step">
+          <span class="step-num">المرحلة 01</span>
+          <h5>بنية المحوّل (Transformer)</h5>
+          <p>ظهرت في ورقة Google عام <strong>2017</strong> (<span class="ltr" style="font-size:11px;">Attention Is All You Need</span>) وقدمت آلية الانتباه.</p>
+        </div>
+        <div class="pipe-step">
+          <span class="step-num">المرحلة 02</span>
+          <h5>التجزئة (Tokenization)</h5>
+          <p>تقطيع النص لوحدات صغيرة (<span class="ltr" style="font-size:11px;">Tokens</span>) وإعطاء كل وحدة رقماً (<span class="ltr" style="font-size:11px;">Token ID</span>) حسب القاموس.</p>
+        </div>
+        <div class="pipe-step">
+          <span class="step-num">المرحلة 03</span>
+          <h5>التضمين (Embedding)</h5>
+          <p>تحويل كل رقم لـ <strong>متجه رقمي (Vector)</strong> يحدد موقعه الدلالي لقياس تشابه المعاني.</p>
+        </div>
+        <div class="pipe-step">
+          <span class="step-num">المرحلة 04</span>
+          <h5>الانتباه الذاتي (Self-Attention)</h5>
+          <p>تحديث المتجهات حسب السياق لتمييز المعنى: <strong>«عين الماء»</strong> ≠ <strong>«عين اللاعب»</strong>.</p>
+        </div>
+        <div class="pipe-step">
+          <span class="step-num">المرحلة 05</span>
+          <h5>توليد النص (Next Token)</h5>
+          <p>توقع الوحدة الرمزية التالية <strong>الأكثر احتمالاً</strong> تدريجياً حتى تتكون الإجابة.</p>
+        </div>
+      </div>
+
+      <!-- Simplified explanation of Embedding & Vectors -->
+      <div class="vector-box">
+        <strong style="color: #e9d5ff; font-size: 15px;">🧭 تبسيط مفهوم التضمين والمتجهات (Embedding &amp; Vectors):</strong>
+        <p style="margin: 6px 0 0; font-size: 13.8px; color: var(--muted);">
+          الحاسوب لا يفهم معنى الكلمة مثل البشر، لذا يضع لها <strong>«إحداثيات رقمية»</strong> تشبه إحداثيات خريطة GPS؛ هذه السلسلة من الأرقام تُسمى <strong>المتجه (Vector)</strong> (مثل: <code class="ltr" style="color:#6ee7b7;">[0.25, 0.70, 0.15, 0.90]</code>). فائدة المتجهات أنها تسمح للنموذج بقياس <strong>التشابه الدلالي (Semantic Similarity)</strong>: الكلمات المرتبطة بنفس المجال تكون إحداثياتها متقاربة في الخريطة:
+        </p>
+        <div class="vector-pills">
+          <div class="vec-chip">
+            <strong style="color:#fff;">«طبيب»</strong>
+            <code>[0.82, 0.15, 0.91]</code>
+          </div>
+          <span style="color: var(--emerald); font-size: 13px; font-weight: 700;">↔ متقاربان دلالياً (مجال الصحة) ↔</span>
+          <div class="vec-chip">
+            <strong style="color:#fff;">«ممرض»</strong>
+            <code>[0.80, 0.17, 0.89]</code>
+          </div>
+          <span style="color: var(--rose); font-size: 13px; font-weight: 700;">≠ بعيدان عن ≠</span>
+          <div class="vec-chip">
+            <strong style="color:#fff;">«سيارة»</strong>
+            <code>[0.10, 0.95, 0.04]</code>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 12px;">
+        <div class="subcard">
+          <h4>🤖 أبرز التطبيقات التفاعلية</h4>
+          <p>
+            • <strong>ChatGPT:</strong> من شركة <span class="ltr">OpenAI</span> (عائلة GPT).<br>
+            • <strong>Gemini:</strong> من شركة <span class="ltr">Google</span> (نصوص، صور، صوت).<br>
+            • <strong>Claude:</strong> من شركة <span class="ltr">Anthropic</span> (تحليل الوثائق والنصوص).
+          </p>
+        </div>
+        <div class="subcard">
+          <h4>📈 في التسويق وإدارة الأعمال</h4>
+          <p>إنشاء المحتوى التسويقي، <strong>تحليل وتصنيف آراء العملاء</strong> (إيجابي/سلبي/محايد)، خدمة العملاء، وإعداد وتلخيص التقارير الإدارية.</p>
+        </div>
+        <div class="subcard">
+          <h4>🎓 في التعليم والبحث العلمي</h4>
+          <p>شرح المفاهيم، إعداد الملخصات، اقتراح خطط البحوث، تلخيص الدراسات، وتحسين الصياغة الأكاديمية.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-rose" style="margin-bottom: 0;">
+        <strong class="title">🚨 تنبيه أكاديمي مهم من الدرس:</strong>
+        <strong>لا ينبغي الاعتماد على النماذج اللغوية الكبيرة باعتبارها مصادر علمية مستقلة</strong>؛ فقد تقدم معلومات غير دقيقة أو مراجع غير موجودة، لذلك يجب الرجوع للمقالات والكتب الأصلية للتحقق والتوثيق مع الإفصاح عن استخدامها.
+      </div>
+    </section>
+
+    <!-- ================= LECTURE 6 ================= -->
+    <section id="lec6" class="card">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-num">06</span>
+          <h2 class="sec-title">هندسة الأوامر (Prompt Engineering) وخريطة الـ 18 تقنية</h2>
+        </div>
+        <span class="sec-badge">مهارة التسيير الأهم</span>
+      </div>
+
+      <p style="margin: 0 0 10px; color: var(--muted); font-size: 14px;">
+        <strong>المفهوم:</strong> عملية تصميم وصياغة التعليمات والطلبات النصية (<span class="ltr">Prompt</span>) لتوجيه النموذج نحو إنتاج مخرجات تتوافق مع احتياجات المستخدم. <br>
+        <strong>أهميتها:</strong> تحسين دقة النتائج، توفير الوقت والجهد، توجيه المحتوى، تخصيص المخرجات (تقرير إداري/ملخص)، وتحسين الاستفادة من النماذج اللغوية.
+      </p>
+
+      <!-- Triangle of a Good Prompt -->
+      <div class="callout callout-sky">
+        <strong class="title">🔺 المكونات الثلاثة للأمر الجيد (احفظها وطبقها):</strong>
+        <div class="grid-3" style="margin-top: 8px;">
+          <div class="subcard" style="border-color: rgba(56, 189, 248, 0.35);">
+            <h4>1. السياق (Context)</h4>
+            <p>تقديم الخلفية والجمهور المستهدف والغرض.<br><em>مثال: «أنا طالب سنة ثانية علوم تسيير...»</em></p>
+          </div>
+          <div class="subcard" style="border-color: rgba(16, 185, 129, 0.35);">
+            <h4 style="color: #6ee7b7;">2. الهدف/المهمة (Objective)</h4>
+            <p>تحديد العمل المطلوب مباشرة (شرح، تلخيص، مقارنة، تقرير).<br><em>مثال: «أريد شرح مفهوم التسويق الرقمي...»</em></p>
+          </div>
+          <div class="subcard" style="border-color: rgba(245, 158, 11, 0.35);">
+            <h4 style="color: #fcd34d;">3. التعليمات (Instructions)</h4>
+            <p>الحجم، مستوى اللغة، الشكل، الأمثلة والقيود.<br><em>مثال: «في فقرتين، بلغة مبسطة، مع مثال تجاري».</em></p>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin: 14px 0 8px; color: var(--sky); font-size: 16px;">🗺️ خريطة المجموعات الخمس للتقنيات (18 تقنية بالكلمة السحرية والمثال):</h3>
+
+      <!-- Group 1 -->
+      <details class="tech-group" open>
+        <summary>
+          <span>أولاً: التقنيات الأساسية (هل أعطي أمثلة أم لا؟)</span>
+          <span class="tech-count">2 تقنيات</span>
+        </summary>
+        <div class="tech-list">
+          <div class="tech-card">
+            <div class="tech-card-head">
+              <strong>1. التوجيه دون أمثلة (<span class="ltr">Zero-shot</span>)</strong>
+              <span class="keyword-chip">مباشرة بدون أمثلة</span>
+            </div>
+            <p>تقديم أمر مباشر للنموذج دون تزويده بأمثلة مسبقة، فيعتمد على تدريبه الأصلي.</p>
+            <div class="tech-ex">مثال: «صنّف التعليق التالي لإيجابي أو سلبي: جودة المنتج ممتازة».</div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-card-head">
+              <strong>2. التوجيه بأمثلة قليلة (<span class="ltr">Few-shot</span>)</strong>
+              <span class="keyword-chip">أمثلة أولاً لفهم النمط</span>
+            </div>
+            <p>تزويد النموذج بعدد محدود من الأمثلة قبل المهمة لتوضيح النمط والشكل المطلوب.</p>
+            <div class="tech-ex">مثال: تعطيه 3 تعليقات مصنفة، ثم تطلب منه تصنيف التعليق الرابع بنفس الشكل.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Group 2 -->
+      <details class="tech-group" open>
+        <summary>
+          <span>ثانياً: تقنيات تعزيز الاستدلال والتفكير (العمق والدقة)</span>
+          <span class="tech-count">5 تقنيات</span>
+        </summary>
+        <div class="tech-list">
+          <div class="tech-card">
+            <div class="tech-card-head">
+              <strong>3. سلسلة الأفكار (<span class="ltr">Chain-of-Thought - CoT</span>)</strong>
+              <span class="keyword-chip">خطوة بخطوة</span>
+            </div>
+            <p>معالجة المشكلة عبر خطوات استدلالية متتابعة بدل إجابة مباشرة؛ ممتازة للحسابات.</p>
+            <div class="tech-ex">مثال: «ارتفعت مبيعات 500 ألف بنسبة 20%. احسبها واشرح خطوات الحل».</div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-card-head">
+              <strong>4. الاتساق الذاتي (<span class="ltr">Self-Consistency</span>)</strong>
+              <span class="keyword-chip">عدة محاولات + المتكرر</span>
+            </div>
+            <p>توليد عدة مسارات استدلالية لنفس السؤال ثم اختيار الإجابة الأكثر اتساقاً وتكراراً.</p>
+            <div class="tech-ex">مثال: حل نسبة الزيادة من 200 إلى 240 ألف بعدة طرق واختيار النتيجة المتفقة (20%).</div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-card-head">
+              <strong>5. شجرة الأفكار (<span class="ltr">Tree of Thoughts - ToT</span>)</strong>
+              <span class="keyword-chip">مقارنة البدائل والقرار</span>
+            </div>
+            <p>استكشاف عدة مسارات وحلول محتملة وتقييم مزايا وعيوب كل منها لاختيار الأنسب.</p>
+            <div class="tech-ex">مثال: مقارنة 3 خيارات توسع (فرع، متجر إلكتروني، موزعين) لاختيار الأفضل.</div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-card-head">
+              <strong>6. التأمل الذاتي (<span class="ltr">Reflexion</span>)</strong>
+              <span class="keyword-chip">نقد ومراجعة ذاتية</span>
+            </div>
+            <p>جعل النموذج يراجع نتائجه، يحدد الأخطاء والقصور، ويحسن المحاولات اللاحقة.</p>
+            <div class="tech-ex">مثال: «راجع تقرير المبيعات هذا، حدد النقص، واقترح تحسينات شاملة».</div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-card-head">
+              <strong>7. سلسلة الأفكار متعددة الوسائط (<span class="ltr">Multimodal CoT</span>)</strong>
+              <span class="keyword-chip">استدلال + صور/رسوم</span>
+            </div>
+            <p>توسيع الاستدلال المتسلسل ليشمل مدخلات متعددة كالنصوص والصور والرسوم البيانية.</p>
+            <div class="tech-ex">مثال: إرفاق رسم بياني للمبيعات لـ 5 سنوات والطلب بتحليل اتجاهه العام.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Group 3 -->
+      <details class="tech-group">
+        <summary>
+          <span>ثالثاً: تقنيات تنظيم الأوامر وتوجيه المخرجات (الهيكل والترتيب)</span>
+          <span class="tech-count">5 تقنيات</span>
+        </summary>
+        <div class="tech-list">
+          <div class="tech-card">
+            <div class="tech-card-head">
+              <strong>8. التوجيه الفوقي (<span class="ltr">Meta Prompting</span>)</strong>
+              <span class="keyword-chip">تحديد الهيكل/القالب</span>
+            </div>
+            <p>تقديم تعليمات حول كيفية تنظيم بناء الإجابة وهيكلها بدل الاكتفاء بموضوع المهمة.</p>
+            <div class="tech-ex">مثال: «رتب التحليل وفق: تحديد المشكلة، الأسباب، الحلول، المقارنة، التوصية».</div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-card-head">
+              <strong>9. توليد المعرفة (<span class="ltr">Generate Knowledge</span>)</strong>
+              <span class="keyword-chip">خلفية معرفية أولاً</span>
+            </div>
+            <p>مطالبة النموذج بتوليد معلومات حول الموضوع أولاً ثم استخدامها في تنفيذ المهمة.</p>
+            <div class="tech-ex">مثال: «اذكر أولاً عوامل إنتاجية الموظفين، ثم حلل مشكلتنا بناءً عليها».</div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-card-head">
+              <strong>10. تسلسل الأوامر (<span class="ltr">Prompt Chaining</span>)</strong>
+              <span class="keyword-chip">مهام فرعية متتابعة</span>
+            </div>
+            <p>تقسيم المهمة الكبيرة لمهام فرعية متتابعة بحيث تكون مخرجات كل أمر مدخلات للتالي.</p>
+            <div class="tech-ex">مثال: أمر 1 عوامل الرضا ← أمر 2 بناء استبيان ← أمر 3 تحليل ← أمر 4 تقرير.</div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-card-head">
+              <strong>11. التحفيز التوجيهي (<span class="ltr">Directional Stimulus</span>)</strong>
+              <span class="keyword-chip">كلمات مفتاحية موجهة</span>
+            </div>
+            <p>تقديم إشارات أو كلمات مفتاحية محددة لتوجيه الإجابة نحو جوانب معينة.</p>
+            <div class="tech-ex">مثال: «حلل تراجع المبيعات بالتركيز على: المنافسة، الأسعار، الجودة، التسويق».</div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-card-head">
+              <strong>12. التوجيه بالرسوم البيانية (<span class="ltr">Graph Prompting</span>)</strong>
+              <span class="keyword-chip">عُقد وروابط سببية</span>
+            </div>
+            <p>تمثيل المعلومات والعلاقات بين المفاهيم المترابطة كشبكة عقد وروابط لتحليلها.</p>
+            <div class="tech-ex">مثال: «التدريب ← تطوير المهارات ← رفع الإنتاجية ← جودة الخدمات».</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Group 4 -->
+      <details class="tech-group">
+        <summary>
+          <span>رابعاً: تقنيات الاستعانة بالمعلومات والأدوات الخارجية</span>
+          <span class="tech-count">3 تقنيات</span>
+        </summary>
+        <div class="tech-list">
+          <div class="tech-card">
+            <div class="tech-card-head">
+              <strong>13. التوليد المعزز بالاسترجاع (<span class="ltr">RAG</span>)</strong>
+              <span class="keyword-chip">ملفات ووثائق خارجية</span>
+            </div>
+            <p>الجمع بين توليد الإجابة وإمكانية استرجاع معلومات دقيقة من وثائق ومصادر خارجية.</p>
+            <div class="tech-ex">مثال: «اعتماداً على التقرير السنوي المرفق للشركة، استخرج مؤشرات الأداء».</div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-card-head">
+              <strong>14. الاستدلال واستخدام الأدوات (<span class="ltr">ART</span>)</strong>
+              <span class="keyword-chip">الاستعانة بأداة خارجية</span>
+            </div>
+            <p>الجمع بين الاستدلال واستخدام أدوات خارجية مساعدة (حاسبة/راسم بياني) لإنجاز المهمة.</p>
+            <div class="tech-ex">مثال: استخدام أداة حسابية لحساب متوسط المبيعات ثم أداة لرسم المنحنى.</div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-card-head">
+              <strong>15. التفكير والتصرف (<span class="ltr">ReAct</span>)</strong>
+              <span class="keyword-chip">تفكير ثم فعل متناوب</span>
+            </div>
+            <p>يتناوب النموذج بين التفكير في المهمة واتخاذ إجراءات عملية (كالبحث) ثم الاستفادة من النتيجة.</p>
+            <div class="tech-ex">مثال: يحلل الطلب، يبحث في السوق عن أحدث الأسعار، ثم يقارنها ببياناتك.</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Group 5 -->
+      <details class="tech-group">
+        <summary>
+          <span>خامساً: تقنيات متقدمة لتطوير الأوامر وتحسين الأداء</span>
+          <span class="tech-count">3 تقنيات</span>
+        </summary>
+        <div class="tech-list">
+          <div class="tech-card">
+            <div class="tech-card-head">
+              <strong>16. مهندس الأوامر التلقائي (<span class="ltr">APE</span>)</strong>
+              <span class="keyword-chip">يصيغ ويقيم الأوامر بنفسه</span>
+            </div>
+            <p>توظيف النموذج لإنشاء عدة صيغ للأوامر وتقييمها واختيار الأكثر فعالية تلقائياً.</p>
+            <div class="tech-ex">مثال: «اقترح 5 صيغ أمر لتحليل آراء العملاء، ثم قيّمها واختر الأوضح».</div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-card-head">
+              <strong>17. التوجيه النشط (<span class="ltr">Active-Prompt</span>)</strong>
+              <span class="keyword-chip">استشارة الخبير عند الشك</span>
+            </div>
+            <p>تحديد الحالات الغامضة التي يجد النموذج فيها عدم يقين وعرضها على مختص بشري لتوضيحها.</p>
+            <div class="tech-ex">مثال: شكوى عميل غامضة بين السعر والجودة تُعرض على مختص ليصنفها.</div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-card-head">
+              <strong>18. المدعومة بالبرامج (<span class="ltr">PAL</span>)</strong>
+              <span class="keyword-chip">كتابة كود للحساب الدقيق</span>
+            </div>
+            <p>يفهم النموذج المسألة ويكتب برنامجاً أو كوداً ثم ينفذه عبر أداة حاسوبية لضمان دقة الحساب.</p>
+            <div class="tech-ex">مثال: كتابة برنامج لحساب إجمالي ومتوسط وأعلى مبيعات يومية لسنة كاملة.</div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ================= DISAMBIGUATION ================= -->
+    <section id="disambiguate" class="card">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-num">⚔️</span>
+          <h2 class="sec-title">فك الاشتباك: الفروق الدقيقة وقاعدة دمج التقنيات</h2>
+        </div>
+        <span class="sec-badge">أسئلة الفهم العميق</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="subcard">
+          <h4>1. (CoT) 🆚 (Self-Consistency) 🆚 (ToT)</h4>
+          <p>
+            • <strong>CoT:</strong> طريق <strong>واحد</strong> متسلسل لحل مسألة.<br>
+            • <strong>Self-Consistency:</strong> طرق متعددة لنفس المسألة للتأكد من <strong>صحة نتيجة واحدة</strong> (اختيار المتكرر).<br>
+            • <strong>ToT:</strong> طرق متعددة لـ <strong>بدائل مختلفة</strong> للمقارنة (مزايا وعيوب) واتخاذ أفضل قرار إداري.
+          </p>
+        </div>
+
+        <div class="subcard">
+          <h4>2. (Reflexion) 🆚 (Active-Prompt)</h4>
+          <p>
+            • <strong>التأمل الذاتي (Reflexion):</strong> الذكاء الاصطناعي يراجع ويصحح أخطاءه <strong>بنفسه</strong>.<br>
+            • <strong>التوجيه النشط (Active-Prompt):</strong> عندما يشك النموذج في حالة غامضة، يتوقف ويسأل <strong>المختص البشري</strong>.
+          </p>
+        </div>
+
+        <div class="subcard">
+          <h4>3. (Meta Prompting) 🆚 (Prompt Chaining)</h4>
+          <p>
+            • <strong>التوجيه الفوقي (Meta):</strong> <strong>أمر واحد</strong> تفرض فيه قالب وهيكل الإجابة من البداية.<br>
+            • <strong>تسلسل الأوامر (Chaining):</strong> <strong>عدة أوامر متتابعة</strong>، نتيجة الأمر الأول تصبح مدخلاً للأمر الثاني.
+          </p>
+        </div>
+
+        <div class="subcard">
+          <h4>4. (PAL) 🆚 (ART) 🆚 (ReAct)</h4>
+          <p>
+            • <strong>PAL:</strong> يكتب <strong>كوداً برمجياً</strong> وينفذه للحسابات الضخمة.<br>
+            • <strong>ART:</strong> يستعين <strong>بأداة جاهزة</strong> (حاسبة أو رسم بياني).<br>
+            • <strong>ReAct:</strong> تناوب مستمر بين <strong>التفكير والفعل</strong> (يفكر ← يبحث في السوق ← يقارن).
+          </p>
+        </div>
+      </div>
+
+      <div class="callout callout-emerald" style="margin-top: 12px; margin-bottom: 0;">
+        <strong class="title">🧩 هل يمكن دمج أكثر من تقنية معاً في نفس العمل؟</strong>
+        <strong>نعم، بل يُفضّل ذلك!</strong> يمكنك مثلاً إرفاق تقرير شركة (<strong>RAG</strong>) + فرض هيكل التقرير (<strong>Meta Prompting</strong>) + طلب حساب النسب خطوة بخطوة (<strong>CoT</strong>). <br>
+        <strong>الاستثناء الوحيد (التقنيات المتعارضة في نفس الأمر):</strong> لا يمكن الجمع بين <strong>Zero-shot و Few-shot</strong> في نفس اللحظة (إما بدون أمثلة أو بأمثلة)، ولا بين مسار خطي واحد (CoT) وتشعب بدائل (ToT) في نفس الخطوة.
+      </div>
+    </section>
+
+    <!-- ================= INTERACTIVE QUIZ (EXCLUDED FROM PDF PRINT) ================= -->
+    <section id="quiz" class="card no-print">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-num">🎯</span>
+          <h2 class="sec-title">اختبر نفسك: محاكي المراجعة (10 أسئلة من المحاضرات 1 إلى 6)</h2>
+        </div>
+        <span class="sec-badge">تصحيح فوري مع التعليل</span>
+      </div>
+
+      <div class="score-banner">
+        <div>
+          <strong style="color: #fff; font-size: 16px;">نتيجتك المباشرة: <span id="quizScore" style="color: var(--emerald);">0</span> / 10</strong>
+          <span style="display: block; font-size: 13px; color: var(--muted);" id="quizStatus">أجب عن الأسئلة لاختبار مدى استيعابك المبدئي!</span>
+        </div>
+        <button id="resetQuizBtn" type="button" class="btn">🔄 إعادة الاختبار</button>
+      </div>
+
+      <div id="quizContainer"></div>
+    </section>
+
+    <!-- ================= DISCLAIMER #3 (END) & CORRECTION EMAIL ================= -->
+    <div class="disclaimer-strip">
+      <strong>📢 تنبيه أكاديمي أخير (3/3) — إخلاء مسؤولية:</strong>
+      هذا الملخص مجرد وسيلة مساعدة على الفهم والمراجعة السريعة من إعداد أستاذ الأعمال الموجهة، وقد يحتوي على اختصارات أو سهو غير مقصود. <strong>يبقى المصدر الأساسي والوحيد للامتحان هو الأستاذ المشرف على المحاضرة ومطبوعاته الرسمية.</strong>
+    </div>
+
+    <div class="feedback-box">
+      <div style="flex: 1 1 280px;">
+        <strong style="color: #fff; font-size: 15.5px; display: block; margin-bottom: 4px;">
+          📩 هل لاحظت أي خطأ أو نقص أو لبس في هذا الملخص؟
+        </strong>
+        <p style="margin: 0; font-size: 13.5px; color: var(--muted);">
+          أرسل لي ملاحظتك عبر البريد الإلكتروني لتصحيحه فوراً وتحديث النسخة لفائدة جميع الطلبة. شكراً لتعاونكم!
+        </p>
+      </div>
+      <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <a href="mailto:md.benzeid+ai-gestion@gmail.com?subject=%D8%AA%D8%B5%D8%AD%D9%8A%D8%AD%20%D8%A3%D9%88%20%D9%85%D9%84%D8%A7%D8%AD%D8%B8%D8%A9%20%D9%81%D9%8A%20%D9%85%D9%84%D8%AE%D8%B5%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A" class="btn btn-primary">
+          ✉️ إرسال إيميل للتصحيح
+        </a>
+        <button id="copyMailBtn" type="button" class="btn">📋 نسخ الإيميل</button>
+      </div>
+      <div style="width: 100%; font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 12px;" class="ltr">
+        <a href="mailto:md.benzeid+ai-gestion@gmail.com" class="inline-link">md.benzeid+ai-gestion@gmail.com</a>
+        <span style="color: var(--dim);">•</span>
+        <a href="https://benzeid.me" target="_blank" rel="noopener noreferrer" class="inline-link">https://benzeid.me</a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    جامعة محمد خيضر بسكرة • كلية العلوم الاقتصادية والتجارية وعلوم التسيير • السنة الثانية ليسانس علوم التسيير <br />
+    إعداد أستاذ الأعمال الموجهة: <strong>أ. بن زيد محمد جهاد</strong> (<a href="https://benzeid.me" target="_blank" rel="noopener noreferrer" class="inline-link ltr">benzeid.me</a>) — يُرجى الرجوع دائماً لمطبوعات الأستاذ المشرف
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Entry Disclaimer Gate Logic
+      var gateModal = document.getElementById('gateModal');
+      var acceptBtn = document.getElementById('acceptGateBtn');
+
+      acceptBtn.addEventListener('click', function () {
+        gateModal.classList.add('hidden');
+        document.body.classList.remove('modal-locked');
+      });
+
+      // 2. Quiz Data (10 Exam-grade questions covering Lectures 1 to 6)
+      var QUIZ_DATA = [
+        {
+          q: "1. [المحاضرة 01] ما الذي يُميز الأنظمة التقليدية عند ظهور حالات جديدة لم تبرمج مسبقاً؟",
+          opts: [
+            "تتعلم تلقائياً من التجارب السابقة وتحل المشكلة.",
+            "تحتاج غالباً إلى تدخل بشري لإضافة أو تعديل القواعد.",
+            "تتحول تلقائياً إلى أنظمة تعلم عميق."
+          ],
+          ans: 1,
+          exp: "الأنظمة التقليدية تعتمد على قواعد ثابتة ولا تتعلم تلقائياً، لذا تتطلب تدخلاً بشرياً عند تغير القواعد أو ظهور حالات جديدة."
+        },
+        {
+          q: "2. [المحاضرة 01] ما هو الدور الحقيقي للذكاء الاصطناعي في اتخاذ القرار الإداري؟",
+          opts: [
+            "تعويض المدير وإلغاء دوره نهائياً في المؤسسة.",
+            "تقليل درجة عدم اليقين بالاعتماد على البيانات، مع بقاء القرار النهائي للإنسان.",
+            "اتخاذ القرارات الأخلاقية والقانونية بشكل مستقل عن الإدارة."
+          ],
+          ans: 1,
+          exp: "الذكاء الاصطناعي يوفر التحليلات والتوصيات لتقليل عدم اليقين، لكن القرار النهائي يبقى للإنسان خاصة في الجوانب الأخلاقية والقانونية والاستراتيجية."
+        },
+        {
+          q: "3. [المحاضرة 02] أي مرحلة تاريخية شهدت الانتقال من برمجة القواعد يدوياً إلى جعل النظام يتعلم الأنماط من البيانات؟",
+          opts: [
+            "مرحلة الذكاء الرمزي والأنظمة الخبيرة (1960-1980).",
+            "مرحلة التعلم الآلي (Machine Learning) (1980-2010).",
+            "مؤتمر دارتموث التأسيسي (1956)."
+          ],
+          ans: 1,
+          exp: "الذكاء الرمزي اعتمد على قواعد صريحة يكتبها الإنسان، بينما التعلم الآلي نقلنا لجعل النظام يكتشف الأنماط من البيانات."
+        },
+        {
+          q: "4. [المحاضرة 03] وفق التصنيف العلمي، كيف يُصنّف كل من (ChatGPT) و(Siri) والسيارات ذاتية القيادة؟",
+          opts: [
+            "ذكاء اصطناعي عام (AGI) لأنها تتعامل مع لغات ومهام كثيرة.",
+            "ذكاء اصطناعي ضيق (Narrow AI) لأن نطاق قدراتها محدود بالمهام التي صُممت لأجلها.",
+            "ذكاء اصطناعي فائق (Super AI)."
+          ],
+          ans: 1,
+          exp: "جميع الأنظمة الموجودة والمطبقة فعلياً اليوم هي ذكاء ضيق، بينما الذكاء العام لم يتحقق علمياً بعد والفائق افتراضي."
+        },
+        {
+          q: "5. [المحاضرة 03] يصنف الذكاء الاصطناعي إلى (ضيق، عام، وفائق) بناءً على:",
+          opts: [
+            "نوع التقنية المستخدمة (مثل التعلم العميق أو الشبكات العصبية).",
+            "نطاق القدرات ومستوى الذكاء.",
+            "سعر النظام وحجم الذاكرة."
+          ],
+          ans: 1,
+          exp: "الملاحظة العلمية في آخر المحاضرة 03 تؤكد أن التصنيف إلى ضيق وعام وفائق هو بحسب نطاق القدرات وليس التقنية."
+        },
+        {
+          q: "6. [المحاضرة 04] أي العبارات التالية تعبر بدقة عن علاقة الشمول والتفرع بين المفاهيم الثلاثة؟",
+          opts: [
+            "كل نظام ذكاء اصطناعي يعتمد بالضرورة على التعلم العميق.",
+            "كل تعلم عميق هو تعلم آلي، وكل تعلم آلي هو ذكاء اصطناعي، وليس العكس.",
+            "التعلم الآلي أوسع نطاقاً من الذكاء الاصطناعي."
+          ],
+          ans: 1,
+          exp: "الدائرة الكبرى هي الذكاء الاصطناعي (AI)، وداخلها التعلم الآلي (ML)، وداخله التعلم العميق (DL)."
+        },
+        {
+          q: "7. [المحاضرة 05] في آلية عمل النماذج اللغوية الكبيرة، أي تقنية تساعد النموذج على تمييز معنى كلمة «عين» في جملة «عين الماء» عن «عين اللاعب»؟",
+          opts: [
+            "تجزئة النص إلى أرقام (Tokenization).",
+            "آلية الانتباه الذاتي وتكوين المتجهات السياقية (Self-Attention).",
+            "التوليد المعزز بالاسترجاع (RAG)."
+          ],
+          ans: 1,
+          exp: "آلية الانتباه الذاتي (Self-Attention) تحلل الكلمات المحيطة بالكلمة لتكوين تمثيل سياقي يحدد معناها الدقيق."
+        },
+        {
+          q: "8. [المحاضرة 06] تتكون صياغة الأمر الجيد (Prompt) من ثلاثة عناصر أساسية هي:",
+          opts: [
+            "السياق (Context)، الهدف/المهمة (Objective)، والتعليمات التفصيلية (Specific Instructions).",
+            "التمثيل المتجهي، الانتباه الذاتي، والتوقعات.",
+            "اسم المستخدم، التاريخ، ونوع النموذج."
+          ],
+          ans: 0,
+          exp: "المكونات الثلاثة للأمر الجيد في المحاضرة 06 هي: السياق، والهدف أو المهمة المطلوبة، والتعليمات والتفاصيل التوضيحية."
+        },
+        {
+          q: "9. [المحاضرة 06] طلبت من النموذج دراسة 3 بدائل لتوسع شركتك (فتح فرع، متجر إلكتروني، موزعين) ومقارنة مزاياها وعيوبها لاختيار الأنسب. هذه التقنية هي:",
+          opts: [
+            "التوجيه دون أمثلة (Zero-shot).",
+            "شجرة الأفكار (Tree of Thoughts - ToT).",
+            "النماذج المدعومة بالبرامج (PAL)."
+          ],
+          ans: 1,
+          exp: "شجرة الأفكار (ToT) تستكشف عدة مسارات وحلول محتملة وتقارن بينها لاختيار البديل الأنسب لاتخاذ القرار."
+        },
+        {
+          q: "10. [المحاضرة 06] عندما ترفق ملف التقرير المالي لشركتك وتطلب من النموذج استخراج مؤشرات الأداء منه فقط، فأنت تطبق تقنية:",
+          opts: [
+            "التوليد المعزز بالاسترجاع (RAG).",
+            "التوجيه الفوقي (Meta Prompting).",
+            "مهندس الأوامر التلقائي (APE)."
+          ],
+          ans: 0,
+          exp: "تقنية RAG تجمع بين توليد الإجابات واسترجاع المعلومات الدقيقة من وثائق ومستندات خارجية مرفقة."
+        }
+      ];
+
+      var quizContainer = document.getElementById('quizContainer');
+      var scoreEl = document.getElementById('quizScore');
+      var statusEl = document.getElementById('quizStatus');
+      var score = 0;
+      var answeredCount = 0;
+
+      function renderQuiz() {
+        score = 0;
+        answeredCount = 0;
+        scoreEl.textContent = '0';
+        statusEl.textContent = 'أجب عن الأسئلة لاختبار مدى استيعابك المبدئي!';
+        quizContainer.innerHTML = '';
+
+        QUIZ_DATA.forEach(function (item) {
+          var card = document.createElement('div');
+          card.className = 'quiz-card';
+
+          var qDiv = document.createElement('div');
+          qDiv.className = 'quiz-q';
+          qDiv.textContent = item.q;
+
+          var optsDiv = document.createElement('div');
+          optsDiv.className = 'quiz-options';
+
+          var fbDiv = document.createElement('div');
+          fbDiv.className = 'quiz-feedback';
+
+          item.opts.forEach(function (optText, oIdx) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'quiz-opt';
+            btn.textContent = optText;
+
+            btn.addEventListener('click', function () {
+              var allBtns = optsDiv.querySelectorAll('.quiz-opt');
+              Array.prototype.forEach.call(allBtns, function (b) { b.disabled = true; });
+
+              answeredCount++;
+              if (oIdx === item.ans) {
+                btn.classList.add('correct');
+                score++;
+                fbDiv.className = 'quiz-feedback show ok';
+                fbDiv.innerHTML = '<strong>✓ إجابة صحيحة!</strong> ' + item.exp;
+              } else {
+                btn.classList.add('wrong');
+                allBtns[item.ans].classList.add('correct');
+                fbDiv.className = 'quiz-feedback show no';
+                fbDiv.innerHTML = '<strong>✕ إجابة خاطئة.</strong> ' + item.exp;
+              }
+
+              scoreEl.textContent = String(score);
+              if (answeredCount === QUIZ_DATA.length) {
+                var msg = score >= 8
+                  ? '🌟 ممتاز جداً! راجع مطبوعات الأستاذ المشرف لتثبيت العلامة الكاملة.'
+                  : score >= 5
+                  ? '👍 مستوى جيد! راجع الأسئلة التي أخطأت فيها والعودة لمطبوعة الأستاذ ضرورية.'
+                  : '📚 تحتاج إلى مراجعة مركزة للمطبوعات الرسمية ثم أعد المحاولة.';
+                statusEl.textContent = msg + ' (النتيجة تعادل ' + (score * 2) + '/20)';
+              }
+            });
+
+            optsDiv.appendChild(btn);
+          });
+
+          card.appendChild(qDiv);
+          card.appendChild(optsDiv);
+          card.appendChild(fbDiv);
+          quizContainer.appendChild(card);
+        });
+      }
+
+      renderQuiz();
+      document.getElementById('resetQuizBtn').addEventListener('click', renderQuiz);
+
+      // 3. Expand/Collapse All Prompting Techniques Groups
+      var toggleBtn = document.getElementById('toggleAllBtn');
+      var allOpen = false;
+      toggleBtn.addEventListener('click', function () {
+        allOpen = !allOpen;
+        Array.prototype.forEach.call(document.querySelectorAll('details.tech-group'), function (d) {
+          d.open = allOpen;
+        });
+        toggleBtn.textContent = allOpen ? '📁 طيّ المجموعات' : '📂 فتح كل التقنيات';
+      });
+
+      // 4. Copy Correction Email Button
+      var copyMailBtn = document.getElementById('copyMailBtn');
+      copyMailBtn.addEventListener('click', function () {
+        var email = 'md.benzeid+ai-gestion@gmail.com';
+        function done() {
+          var prev = copyMailBtn.textContent;
+          copyMailBtn.textContent = '✓ تم نسخ الإيميل';
+          setTimeout(function () { copyMailBtn.textContent = prev; }, 1800);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(done, function () {});
+        } else {
+          var t = document.createElement('textarea');
+          t.value = email;
+          t.style.position = 'fixed';
+          t.style.opacity = '0';
+          document.body.appendChild(t);
+          t.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(t);
+          done();
+        }
+      });
+
+      // 5. Clean PDF Print (Zero-margin dark theme + expand all details)
+      var printBtn = document.getElementById('printBtn');
+      var allDetails = Array.prototype.slice.call(document.querySelectorAll('details.tech-group'));
+      var savedStates = [];
+      var originalTitle = document.title;
+
+      printBtn.addEventListener('click', function () {
+        window.print();
+      });
+
+      window.addEventListener('beforeprint', function () {
+        document.title = '';
+        savedStates = allDetails.map(function (d) {
+          var st = d.open;
+          d.open = true;
+          return st;
+        });
+      });
+
+      window.addEventListener('afterprint', function () {
+        document.title = originalTitle;
+        allDetails.forEach(function (d, i) {
+          d.open = savedStates[i];
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
